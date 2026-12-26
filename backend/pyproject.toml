@@ -1,0 +1,35 @@
+[project]
+name = "bondtrail"
+version = "0.1.0"
+description = "Provenance tools for electoral bond and public procurement research"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.165.2",
+    "numpy>=2.5.5",
+    "pdfplumber>=0.11.11",
+    "polars>=2.2.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "rapidfuzz>=3.14.7",
+    "scipy>=1.18.1",
+    "sqlalchemy>=2.1.10",
+    "typer>=0.12,<1",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+bondtrail = "bondtrail.cli:app"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "hypothesis>=6.170.32",
+    "mypy>=2.4.1",
+    "pytest>=8,<10",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

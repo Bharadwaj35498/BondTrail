@@ -1,0 +1,26 @@
+[
+  {
+    "file": "purchases.pdf",
+    "url": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzBiU51zPFZI5qMtjV1qgjFmSC%2FSz9GPIId9Zlf4WX9G%2FfwrEDQFGDuen%2FyU1C5gVqkKaRPDqHSBCdx74poKJJ7Q%3D%3D",
+    "retrieved": "2026-12-07",
+    "size_bytes": 3377248,
+    "sha256": "91d0f83d9c8fd872891071161af3e1497fb519489a95c48674106d98ee273520",
+    "terms": "Public ECI disclosure. Separate reuse licence unverified."
+  },
+  {
+    "file": "redemptions.pdf",
+    "url": "https://www.eci.gov.in/eci-backend/public/api/download?url=LMAhAK6sOPBp%2FNFF0iRfXbEB1EVSLT41NNLRjYNJJP1KivrUxbfqkDatmHy12e%2FzBiU51zPFZI5qMtjV1qgjFmSC%2FSz9GPIId9Zlf4WX9G%2BbMQG4kb31sE0S7b31iev056VRYj06iIsFTelbq233Uw%3D%3D",
+    "retrieved": "2026-12-07",
+    "size_bytes": 2821412,
+    "sha256": "ee03f4bf5453ee5f114b33984db4538aeae64484e8e3bfade6c0717552828c75",
+    "terms": "Public ECI disclosure. Separate reuse licence unverified."
+  },
+  {
+    "file": "himachal.jsonl.gz",
+    "url": "https://data.open-contracting.org/en/publication/77/download?name=full.jsonl.gz",
+    "retrieved": "2026-12-07",
+    "size_bytes": 830688,
+    "sha256": "aa91e75dd71172f68870e718810e101ada1eec2a63a303c9590ef3e9cd160c94",
+    "terms": "CivicDataLab, CC BY 4.0"
+  }
+]

@@ -1,0 +1,1195 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "BondTrail", "version": "0.1.0" },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": { "type": "string" },
+                  "type": "object",
+                  "title": "Response Health Api V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies": {
+      "get": {
+        "summary": "Search",
+        "operationId": "search_api_v1_companies_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Query"
+            }
+          },
+          {
+            "name": "sector",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "", "title": "Sector" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 30,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResult_Organization_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{company_id}": {
+      "get": {
+        "summary": "Company",
+        "operationId": "company_api_v1_companies__company_id__get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Company Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Profile" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{company_id}/evidence": {
+      "get": {
+        "summary": "Evidence",
+        "operationId": "evidence_api_v1_companies__company_id__evidence_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Company Id" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResult_Evidence_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{company_id}/timeline": {
+      "get": {
+        "summary": "Evidence",
+        "operationId": "evidence_api_v1_companies__company_id__timeline_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Company Id" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResult_Evidence_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{company_id}/graph": {
+      "get": {
+        "summary": "Graph",
+        "operationId": "graph_api_v1_companies__company_id__graph_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Company Id" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Graph" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/signals/top": {
+      "get": {
+        "summary": "Signals",
+        "operationId": "signals_api_v1_signals_top_get",
+        "parameters": [
+          {
+            "name": "window",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 180, "title": "Window" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 30,
+              "title": "Size"
+            }
+          },
+          {
+            "name": "min_n",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 2, "title": "Min N" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResult_RankedSignal_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{match_id}": {
+      "get": {
+        "summary": "Match",
+        "operationId": "match_api_v1_matches__match_id__get",
+        "parameters": [
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Match Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Match" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/methodology": {
+      "get": {
+        "summary": "Methodology",
+        "operationId": "methodology_api_v1_meta_methodology_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Method" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/export/company/{company_id}.csv": {
+      "get": {
+        "summary": "Export",
+        "operationId": "export_api_v1_export_company__company_id__csv_get",
+        "parameters": [
+          {
+            "name": "company_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Company Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/release/{line}": {
+      "get": {
+        "summary": "Release",
+        "operationId": "release_api_v1_sources_release__line__get",
+        "parameters": [
+          {
+            "name": "line",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Line" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Release Api V1 Sources Release  Line  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources/{name}": {
+      "head": {
+        "summary": "Original",
+        "operationId": "inspect_source",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Name" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Original",
+        "operationId": "download_source",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Name" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/awards/{reference}/evidence": {
+      "get": {
+        "summary": "Evidence",
+        "operationId": "evidence_api_v1_procurement_awards__reference__evidence_get",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Reference" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Evidence Api V1 Procurement Awards  Reference  Evidence Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/coverage": {
+      "get": {
+        "summary": "Coverage",
+        "operationId": "coverage_api_v1_procurement_coverage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Coverage Api V1 Procurement Coverage Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/awards": {
+      "get": {
+        "summary": "Browse",
+        "operationId": "browse_api_v1_procurement_awards_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "default": "",
+              "title": "State"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "buyer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "default": "",
+              "title": "Buyer"
+            }
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "default": "",
+              "title": "Supplier"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+              "default": "",
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+              "default": "",
+              "title": "End"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(date|value)$",
+              "default": "date",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Browse Api V1 Procurement Awards Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/awards.csv": {
+      "get": {
+        "summary": "Export Awards",
+        "operationId": "export_awards_api_v1_procurement_awards_csv_get",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "default": "",
+              "title": "State"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "buyer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "default": "",
+              "title": "Buyer"
+            }
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 500,
+              "default": "",
+              "title": "Supplier"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+              "default": "",
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+              "default": "",
+              "title": "End"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(date|value)$",
+              "default": "date",
+              "title": "Sort"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/procurement/awards/{reference}": {
+      "get": {
+        "summary": "Award",
+        "operationId": "award_api_v1_procurement_awards__reference__get",
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Reference" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Award Api V1 Procurement Awards  Reference  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Aggregate": {
+        "properties": {
+          "count": { "type": "integer", "title": "Count" },
+          "paise": { "type": "integer", "title": "Paise" }
+        },
+        "type": "object",
+        "required": ["count", "paise"],
+        "title": "Aggregate"
+      },
+      "Edge": {
+        "properties": {
+          "source": { "type": "string", "title": "Source" },
+          "target": { "type": "string", "title": "Target" },
+          "name": { "type": "string", "title": "Name" },
+          "kind": { "type": "string", "title": "Kind" },
+          "paise": { "type": "integer", "title": "Paise" }
+        },
+        "type": "object",
+        "required": ["source", "target", "name", "kind", "paise"],
+        "title": "Edge"
+      },
+      "Evidence": {
+        "properties": {
+          "kind": { "type": "string", "title": "Kind" },
+          "name": { "type": "string", "title": "Name" },
+          "date": { "type": "string", "title": "Date" },
+          "paise": { "type": "integer", "title": "Paise" },
+          "source_file": { "type": "string", "title": "Source File" },
+          "source_row": { "type": "integer", "title": "Source Row" },
+          "match_id": { "type": "integer", "title": "Match Id" },
+          "source_url": { "type": "string", "title": "Source Url" },
+          "match_score": {
+            "type": "number",
+            "title": "Match Score",
+            "default": 1.0
+          },
+          "match_method": {
+            "type": "string",
+            "title": "Match Method",
+            "default": "normalized name"
+          },
+          "page": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Page"
+          },
+          "buyer": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Buyer"
+          },
+          "redemption": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/SourceRecord" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "date",
+          "paise",
+          "source_file",
+          "source_row",
+          "match_id",
+          "source_url"
+        ],
+        "title": "Evidence"
+      },
+      "Graph": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/Edge" },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": { "type": "integer", "title": "Page" },
+          "total": { "type": "integer", "title": "Total" },
+          "company": { "type": "string", "title": "Company" }
+        },
+        "type": "object",
+        "required": ["items", "page", "total", "company"],
+        "title": "Graph"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Match": {
+        "properties": {
+          "company_id": { "type": "string", "title": "Company Id" },
+          "raw_name": { "type": "string", "title": "Raw Name" },
+          "method": { "type": "string", "title": "Method" },
+          "similarity": { "type": "number", "title": "Similarity" },
+          "source_file": { "type": "string", "title": "Source File" },
+          "source_row": { "type": "integer", "title": "Source Row" },
+          "source_url": { "type": "string", "title": "Source Url" }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "raw_name",
+          "method",
+          "similarity",
+          "source_file",
+          "source_row",
+          "source_url"
+        ],
+        "title": "Match"
+      },
+      "Method": {
+        "properties": {
+          "scope": { "type": "string", "title": "Scope" },
+          "windows_days": {
+            "items": { "type": "integer" },
+            "type": "array",
+            "title": "Windows Days"
+          },
+          "permutations": { "type": "integer", "title": "Permutations" },
+          "minimum_purchases": {
+            "type": "integer",
+            "title": "Minimum Purchases"
+          },
+          "minimum_contracts": {
+            "type": "integer",
+            "title": "Minimum Contracts"
+          },
+          "required_peers": { "type": "integer", "title": "Required Peers" },
+          "sources": {
+            "additionalProperties": { "type": "string" },
+            "type": "object",
+            "title": "Sources"
+          },
+          "interpretation": { "type": "string", "title": "Interpretation" }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "windows_days",
+          "permutations",
+          "minimum_purchases",
+          "minimum_contracts",
+          "required_peers",
+          "sources",
+          "interpretation"
+        ],
+        "title": "Method"
+      },
+      "Organization": {
+        "properties": {
+          "id": { "type": "string", "title": "Id" },
+          "name": { "type": "string", "title": "Name" },
+          "sector": { "type": "string", "title": "Sector" }
+        },
+        "type": "object",
+        "required": ["id", "name", "sector"],
+        "title": "Organization"
+      },
+      "PageResult_Evidence_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/Evidence" },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": { "type": "integer", "title": "Page" },
+          "total": { "type": "integer", "title": "Total" }
+        },
+        "type": "object",
+        "required": ["items", "page", "total"],
+        "title": "PageResult[Evidence]"
+      },
+      "PageResult_Organization_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/Organization" },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": { "type": "integer", "title": "Page" },
+          "total": { "type": "integer", "title": "Total" }
+        },
+        "type": "object",
+        "required": ["items", "page", "total"],
+        "title": "PageResult[Organization]"
+      },
+      "PageResult_RankedSignal_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/RankedSignal" },
+            "type": "array",
+            "title": "Items"
+          },
+          "page": { "type": "integer", "title": "Page" },
+          "total": { "type": "integer", "title": "Total" }
+        },
+        "type": "object",
+        "required": ["items", "page", "total"],
+        "title": "PageResult[RankedSignal]"
+      },
+      "Profile": {
+        "properties": {
+          "id": { "type": "string", "title": "Id" },
+          "name": { "type": "string", "title": "Name" },
+          "sector": { "type": "string", "title": "Sector" },
+          "aliases": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Aliases"
+          },
+          "totals": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Aggregate"
+            },
+            "type": "object",
+            "title": "Totals"
+          },
+          "signals": {
+            "items": { "$ref": "#/components/schemas/Signal" },
+            "type": "array",
+            "title": "Signals"
+          },
+          "concentration_hhi": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "title": "Concentration Hhi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "sector",
+          "aliases",
+          "totals",
+          "signals",
+          "concentration_hhi"
+        ],
+        "title": "Profile"
+      },
+      "RankedSignal": {
+        "properties": {
+          "window": { "type": "integer", "title": "Window" },
+          "observed_paise": { "type": "integer", "title": "Observed Paise" },
+          "effect": { "type": "number", "title": "Effect" },
+          "ci_low": { "type": "number", "title": "Ci Low" },
+          "ci_high": { "type": "number", "title": "Ci High" },
+          "p": { "type": "number", "title": "P" },
+          "q": { "type": "number", "title": "Q" },
+          "n_purchases": { "type": "integer", "title": "N Purchases" },
+          "n_contracts": { "type": "integer", "title": "N Contracts" },
+          "peers": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Peers"
+          },
+          "name": { "type": "string", "title": "Name" },
+          "company_id": { "type": "string", "title": "Company Id" }
+        },
+        "type": "object",
+        "required": [
+          "window",
+          "observed_paise",
+          "effect",
+          "ci_low",
+          "ci_high",
+          "p",
+          "q",
+          "n_purchases",
+          "n_contracts",
+          "peers",
+          "name",
+          "company_id"
+        ],
+        "title": "RankedSignal"
+      },
+      "Signal": {
+        "properties": {
+          "window": { "type": "integer", "title": "Window" },
+          "observed_paise": { "type": "integer", "title": "Observed Paise" },
+          "effect": { "type": "number", "title": "Effect" },
+          "ci_low": { "type": "number", "title": "Ci Low" },
+          "ci_high": { "type": "number", "title": "Ci High" },
+          "p": { "type": "number", "title": "P" },
+          "q": { "type": "number", "title": "Q" },
+          "n_purchases": { "type": "integer", "title": "N Purchases" },
+          "n_contracts": { "type": "integer", "title": "N Contracts" },
+          "peers": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Peers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "window",
+          "observed_paise",
+          "effect",
+          "ci_low",
+          "ci_high",
+          "p",
+          "q",
+          "n_purchases",
+          "n_contracts",
+          "peers"
+        ],
+        "title": "Signal"
+      },
+      "SourceRecord": {
+        "properties": {
+          "kind": { "type": "string", "title": "Kind" },
+          "name": { "type": "string", "title": "Name" },
+          "date": { "type": "string", "title": "Date" },
+          "paise": { "type": "integer", "title": "Paise" },
+          "source_file": { "type": "string", "title": "Source File" },
+          "source_row": { "type": "integer", "title": "Source Row" }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "date",
+          "paise",
+          "source_file",
+          "source_row"
+        ],
+        "title": "SourceRecord"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" },
+          "input": { "title": "Input" },
+          "ctx": { "type": "object", "title": "Context" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
